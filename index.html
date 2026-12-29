@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE UNKNOWN</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">THE UNKNOWN.</div>
+    <nav>
+        <button onclick="showScreen('home')">HOME</button>
+        <button onclick="showScreen('about')">ABOUT US</button>
+        <button onclick="showScreen('support')">SUPPORT</button>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HOME -->
+    <section class="screen active" id="home">
+        <p class="subtitle">A WORLD BEYOND REALITY</p>
+        <h1>ENTER THE<br>UNKNOWN</h1>
+        <p class="description">Some doors should never be opened.</p>
+        <button class="main-button" id="enterButton">ENTER WORLD</button>
+    </section>
+
+    <!-- ABOUT US -->
+    <section class="screen" id="about">
+        <p class="subtitle">DISCOVER OUR STORY</p>
+        <h1>ABOUT US</h1>
+        <p class="about-text">
+            THE UNKNOWN is an interactive mystery experience.
+            A world built around secrets, hidden doors and unexpected discoveries.
+        </p>
+
+        <h2>OUR MISSION</h2>
+        <p class="about-text">
+            We challenge your mind, awaken your curiosity
+            and take you beyond the ordinary.
+        </p>
+
+        <h2>OUR VISION</h2>
+        <p class="about-text">
+            Every decision matters. Every mystery hides another mystery.
+        </p>
+
+        <p class="about-signature">NOT EVERYTHING IS WHAT IT SEEMS.</p>
+        <button class="back-button" onclick="showScreen('home')">BACK TO HOME</button>
+    </section>
+
+    <!-- SUPPORT -->
+    <section class="screen" id="support">
+        <p class="subtitle">WE ARE HERE TO HELP</p>
+        <h1>SUPPORT CENTER</h1>
+
+        <p class="description">
+            Having trouble? Need help? Contact our support team.
+        </p>
+
+        <div class="secret-message">
+            <h2>CONTACT SUPPORT</h2>
+
+            <form id="supportForm">
+                <input type="text" id="supportName" placeholder="YOUR NAME" required>
+                <input type="email" id="supportEmail" placeholder="YOUR EMAIL" required>
+                <input type="text" id="supportSubject" placeholder="SUBJECT" required>
+                <textarea id="supportMessage" placeholder="DESCRIBE YOUR PROBLEM..." rows="5" required></textarea>
+
+                <button class="main-button" type="submit">SEND MESSAGE</button>
+            </form>
+
+            <p class="result" id="supportResult"></p>
+        </div>
+
+        <div class="secret-message">
+            <h2>FREQUENTLY ASKED QUESTIONS</h2>
+
+            <details>
+                <summary>What is THE UNKNOWN?</summary>
+                <p>An interactive mystery game full of puzzles, secrets and hidden doors.</p>
+            </details>
+
+            <details>
+                <summary>How do I start playing?</summary>
+                <p>Go to HOME and press ENTER WORLD to begin your adventure.</p>
+            </details>
+
+            <details>
+                <summary>How many doors are there?</summary>
+                <p>There are five main doors and one secret sixth door.</p>
+            </details>
+
+            <details>
+                <summary>What happens if I solve every puzzle?</summary>
+                <p>You will discover the secret code and unlock the final location.</p>
+            </details>
+
+            <details>
+                <summary>Can I play again?</summary>
+                <p>Yes! Use the restart button to begin your adventure again.</p>
+            </details>
+        </div>
+
+        <div class="secret-message">
+            <h2>NEED MORE HELP?</h2>
+            <p class="about-text">
+                Send us a message using the contact form.
+                We will be happy to hear from you.
+            </p>
+            <p class="about-signature">THE UNKNOWN SUPPORT TEAM</p>
+        </div>
+
+        <button class="back-button" onclick="showScreen('home')">BACK TO HOME</button>
+    </section>
+
+    <!-- FIRST DOOR -->
+    <section class="screen" id="room">
+        <p class="subtitle">LOCATION 001</p>
+        <h1>THE FIRST DOOR</h1>
+        <p class="description">You have entered the unknown.</p>
+        <button class="door" id="doorButton">?</button>
+        <p class="access">ACCESS REQUIRED</p>
+        <button class="back-button" id="backButton">GO BACK</button>
+    </section>
+
+    <!-- FIRST PUZZLE -->
+    <section class="screen" id="puzzle">
+        <p class="subtitle">LOCATION 002</p>
+        <h1>THE SECRET</h1>
+        <p class="description">
+            I have keys but no locks.
+            I have space but no room.
+            What am I?
+        </p>
+
+        <input id="answerInput" placeholder="YOUR ANSWER">
+        <button class="main-button" id="checkButton">UNLOCK</button>
+        <p class="result" id="result"></p>
+    </section>
+
+    <!-- HIDDEN ROOM -->
+    <section class="screen" id="hiddenRoom">
+        <p class="subtitle">LOCATION 003</p>
+        <h1>THE HIDDEN ROOM</h1>
+        <p class="description">
+            You found something that was never meant to be found.
+        </p>
+
+        <h2>THE UNKNOWN IS WATCHING.</h2>
+
+        <div class="doors">
+            <button class="secret-door">01</button>
+            <button class="secret-door">02</button>
+            <button class="secret-door">03</button>
+            <button class="secret-door">04</button>
+            <button class="secret-door">05</button>
+        </div>
+
+        <p class="access">FIVE DOORS. FIVE SECRETS.</p>
+    </section>
+
+    <!-- DOOR 1 -->
+    <section class="screen challenge" id="challenge1">
+        <p class="subtitle">DOOR 01</p>
+        <h1>THE FIRST TEST</h1>
+        <p class="description">What has a face and two hands but no arms or legs?</p>
+        <input class="answer" placeholder="YOUR ANSWER">
+        <button class="main-button unlock">UNLOCK</button>
+        <p class="result"></p>
+        <button class="back-button returnButton">RETURN</button>
+    </section>
+
+    <!-- DOOR 2 -->
+    <section class="screen challenge" id="challenge2">
+        <p class="subtitle">DOOR 02</p>
+        <h1>THE SHADOW TEST</h1>
+        <p class="description">The more you take, the more you leave behind. What am I?</p>
+        <input class="answer" placeholder="YOUR ANSWER">
+        <button class="main-button unlock">UNLOCK</button>
+        <p class="result"></p>
+        <button class="back-button returnButton">RETURN</button>
+    </section>
+
+    <!-- DOOR 3 -->
+    <section class="screen challenge" id="challenge3">
+        <p class="subtitle">DOOR 03</p>
+        <h1>THE MIRROR</h1>
+        <p class="description">What can you catch but never throw?</p>
+        <input class="answer" placeholder="YOUR ANSWER">
+        <button class="main-button unlock">UNLOCK</button>
+        <p class="result"></p>
+        <button class="back-button returnButton">RETURN</button>
+    </section>
+
+    <!-- DOOR 4 -->
+    <section class="screen challenge" id="challenge4">
+        <p class="subtitle">DOOR 04</p>
+        <h1>THE VOICE</h1>
+        <p class="description">I speak without a mouth and hear without ears. What am I?</p>
+        <input class="answer" placeholder="YOUR ANSWER">
+        <button class="main-button unlock">UNLOCK</button>
+        <p class="result"></p>
+        <button class="back-button returnButton">RETURN</button>
+    </section>
+
+    <!-- DOOR 5 -->
+    <section class="screen challenge" id="challenge5">
+        <p class="subtitle">DOOR 05</p>
+        <h1>THE FINAL TEST</h1>
+        <p class="description">I follow you everywhere, but disappear in darkness. What am I?</p>
+        <input class="answer" placeholder="YOUR ANSWER">
+        <button class="main-button unlock">UNLOCK</button>
+        <p class="result"></p>
+        <button class="back-button returnButton">RETURN</button>
+    </section>
+
+    <!-- FINAL ROOM -->
+    <section class="screen" id="finalRoom">
+        <p class="subtitle">FINAL LOCATION</p>
+        <h1>YOU FOUND THE TRUTH.</h1>
+        <p class="description">You opened every door. But one secret remains...</p>
+
+        <div class="secret-message">
+            <p>YOU WERE NEVER SUPPOSED TO REACH THIS PLACE.</p>
+            <h2>THERE IS A SIXTH DOOR.</h2>
+            <p>You discovered what was hidden beyond the five doors.</p>
+            <h2>THE UNKNOWN KNOWS YOUR NAME.</h2>
+            <p class="secret-code">THE KEY IS: 0606</p>
+            <p class="about-signature">THIS IS NOT THE END.</p>
+        </div>
+
+        <input id="finalAnswer" placeholder="ENTER SECRET CODE">
+        <button class="main-button" id="finalCheck">OPEN THE IMPOSSIBLE DOOR</button>
+        <p class="result" id="finalResult"></p>
+        <button class="back-button" id="restartButton">START AGAIN</button>
+    </section>
+
+    <!-- SECRET ENDING -->
+    <section class="screen" id="secretEnding">
+        <p class="subtitle">LOCATION 006</p>
+        <h1>THE IMPOSSIBLE DOOR</h1>
+        <p class="description">
+            You found the sixth door. But the real mystery has only begun.
+        </p>
+        <h2>WELCOME TO LOCATION 006.</h2>
+        <p class="about-signature">THE END IS ONLY THE BEGINNING.</p>
+        <button class="main-button" id="endingRestart">PLAY AGAIN</button>
+    </section>
+
+</main>
+
+<footer>© 2026 THE UNKNOWN. ALL RIGHTS RESERVED.</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
+
+

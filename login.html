@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN | THE UNKNOWN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="screen active">
+    <p class="subtitle">WELCOME BACK</p>
+    <h1>LOGIN</h1>
+    <p class="description">Return to the unknown world.</p>
+
+    <div class="secret-message">
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="result">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input name="username" placeholder="USERNAME" required>
+            <input name="password" type="password" placeholder="PASSWORD" required>
+
+            <button class="main-button" type="submit">ENTER WORLD</button>
+        </form>
+
+        <p class="about-text">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">SIGN UP</a>
+        </p>
+    </div>
+</main>
+
+</body>
+</html>
